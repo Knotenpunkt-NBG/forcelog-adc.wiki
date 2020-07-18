@@ -15,7 +15,7 @@ The "tare" command tares the cell and sets its momentary output to zero. Once th
 *** 
 ### rcal
 
-The "rcal" command puts the cell in a calibration mode acknowledged with an ack. After the mode is entered the cell expects an float in ASCII format (e.g. "1234.9876") with an period (".") as decimal designator for the known placed weight. This float does not inherit any units so to get the preferred units just use them as the calibration weight. When the internal calibration factor is calculated it is saved in non-volatile memory and the cell answers with an ack and the calculated calibration factor.
+The "rcal" command puts the cell in a calibration mode acknowledged with an ack. After the mode is entered the cell expects an float in ASCII format (e.g. "1234.9876") with an period (".") as decimal designator for the known placed weight. This float does not inherit any units so to get the preferred units just use them as the calibration weight. When the internal calibration factor is calculated it is saved in volatile memory and the cell answers with an ack and the calculated calibration factor.
 
 ***
 ### vcal
@@ -81,3 +81,13 @@ Disables the syncing blinks and stops the messages for them. Responds with an ac
 
 ### zero
 Sets the internal timer to zero. Responds with an ack.
+
+***
+
+### save
+Saves all the parameters to non volatile storage. Once finished an ack is sent.
+
+***
+
+### load
+Loads all parameters from non volatile storage and overwrites set parameters. Once finished an ack is sent.
