@@ -1,6 +1,6 @@
 The main communication is realised through TCP/IP.
 
-The config tcp port (default:4243) is bidirectional an used to configure all the necessary parameters inside the cell.
+The config tcp port (default:4243) is bidirectional and used to configure all the necessary parameters inside the cell.
 
 The measurement tcp port (default:4242) is unidirectional from the adc to the server.
 
