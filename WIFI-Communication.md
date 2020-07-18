@@ -20,16 +20,58 @@ The "vcal" command overwrites the calibration factor stored inside the cell. Aft
 
 ### strt
 
-The "strt" command starts the collection of measurements and sends them through the designated port
+The "strt" command starts the collection of measurements and sends them through the designated port (default:4242) in the format :mes:"time in us":"measuerement":\n.
 
 ***
 
 ### wait
 
-The "wait" command 
+The "wait" command puts the sending of measurements on hold and responds with an ack until on of three conditions are met.
+1. An strt command is received
+2. An strt is received on the udp socket (default port:4444)
+3. An high (3v3-5V) is received on the trigger pin
+
+***
+
+### mper
+Puts the cell in the setup mode to set the period of measurements. Responds with an ack and waits for an integer string containing the number of microseconds between two measurements. If the period is valid the period is saved to volatile memory, an ack is sent and the setup mode clears. If the samplerate is too high the response is "inv" and the cell stays inside the setup mode until a valid value is given.
 
 ***
 
 ### blnk
 Forces a single blink to identify the cell in a setup with multiple cells.
 
+***
+
+### bper
+Puts the cell in the setup mode to set the period of syncing blinks (default:10000ms). Responds with an ack and waits for an integer string containing the number of milliseconds between two blinks. If the period is valid the period is saved to volatile memory, an ack is sent and the setup mode clears. If the period is lower than the duration of a single blink the response is "inv" and the cell stays inside the setup mode until a valid value is given.
+
+***
+
+### bdur
+Puts the cell in the setup mode to set the duration of syncing blinks (default:1000ms). Responds with an ack and waits for an integer string containing the number of milliseconds between start and stop of a single blink. If the duration is valid the value is saved to volatile memory, an ack is sent and the setup mode clears. If the duration is longer than the period between two blinks the response is "inv" and the cell stays inside the setup mode until a valid value is given.
+
+***
+
+### bbrt
+Puts the cell in the setup mode to set the brightness of syncing blinks (default:1023). Responds with an ack and waits for an integer string containing an integeger between 0 and 1023. If the value is valid the value is saved to volatile memory, an ack is sent and the setup mode clears. If the value is outside the range the response is "inv" and the cell stays inside the setup mode until a valid value is given.
+
+***
+
+### bfrq
+Puts the cell in the setup mode to set the PWM frequency of syncing blinks (default:10kHz). Responds with an ack and waits for an integer string containing an integer with the frequency (1-78125Hz) for the blink. If the frequency is withing the range and higher than the duration of the blink the value is saved to volatile memory, an ack is sent and the setup mode clears. If the the frequency is invalid the response is "inv" and the cell stays inside the setup mode until a valid value is given.
+
+***
+
+### benb
+Enables the syncing blinks. With every blink a tcp message is sent over the measurment port (default:4242) with the following format: :blk:time_of_blink_in_us:\n. Responds with an ack.
+
+***
+
+### bdis
+Disables the syncing blinks and stops the messages for them. Responds with an ack.
+
+***
+
+### zero
+Sets the internal timer to zero. Responds with an ack.
