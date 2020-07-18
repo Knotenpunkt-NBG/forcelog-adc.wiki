@@ -16,14 +16,23 @@ Prints a manual with all available commands and their description.
 ### info
 Prints basic information about the adc and the momentary parameters.
 
+
 Firmware:
+
 Mac:xx:xx:xx:xx:xx:xx
+
 Module:hx711
+
 calFactor:x.x
+
 mesPeriod:x us
+
 blkPeriod: x ms
+
 blkDuration: x ms
+
 blkBrightness: x
+
 blkFreqency: x Hz
 
 
