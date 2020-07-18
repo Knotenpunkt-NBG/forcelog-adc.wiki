@@ -7,6 +7,27 @@ The measurement tcp port (default:4242) is unidirectional from the adc to the se
 The trigger udp port (default:4244) is unidirectional from the server to the adc and only accessable through broadcast.
 
 All commands are to be sent in three to four character long ASCII strings with '\n', '\r' or '\0' as an delimiter.
+
+***
+### man
+Prints a manual with all available commands and their description.
+
+***
+### info
+Prints basic information about the adc and the momentary parameters.
+
+Firmware:
+Mac:xx:xx:xx:xx:xx:xx
+Module:hx711
+calFactor:x.x
+mesPeriod:x us
+blkPeriod: x ms
+blkDuration: x ms
+blkBrightness: x
+blkFreqency: x Hz
+
+
+
 ***
 ### tare
 
