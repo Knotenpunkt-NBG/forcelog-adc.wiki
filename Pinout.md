@@ -1,7 +1,7 @@
 The loadcell uses Lumberg connectors for various functionality.
 
 
-### 8-pin
+### 8-pin Programming / Charging
 | Pin  | Function | Type | Description |
 | ------------- | ------------- | ------------- | ------------- |
 | 1 | GND | Power OUT | Ground connection of the circuit |
@@ -13,16 +13,17 @@ The loadcell uses Lumberg connectors for various functionality.
 | 7 | chrg_going | Data OUT 3.3V | Indicates charging. Active LOW |
 | 8 | chrg_fin | Data OUT 3.3V | Indicates finished charging. Active LOW |
 
-### 5-pin
+### 6-pin Trigger / Sync
 | Pin  | Function | Type | Description |
 | ------------- | ------------- | ------------- | ------------- |
 | 1 | GND | Power IN | Ground connection of the circuit |
 | 2 | VCC | Power OUT 3v3 | For powering external circuits |
 | 3 | VRAW | Power OUT 7v5 | For powering external circuits |
-| 4 | TRIG | Data Input Active High (3v3) | Triggers the ADC to start recording if in wait mode |
-| 5 | SYNC | Data Output (3v3) | Can light an led or trigger external Circuitry for syncing multiple ADCs |
+| 4 | TRIG+ | Data IN | Positive Input for optocoupler for triggering the start of measurement |
+| 5 | TRIG- | Data IN | Negative Input for optocoupler for triggering the start of measurement |
+| 6 | SYNC | Data Output (3v3) | Can light an led or trigger external Circuitry for syncing multiple ADCs |
 
-### 4-pin
+### 4-pin Loadcell
 | Pin  | Function | Type | Description |
 | ------------- | ------------- | ------------- | ------------- |
 | 1 | GND | Power IN | Ground connection of the circuit |
