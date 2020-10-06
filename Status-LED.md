@@ -2,6 +2,7 @@ To allow quick and easy information about the status of the ADC without the need
 
 
 | Name  | Pattern | Description |
+| ------------- | ------------- | ------------- |
 | AP available |  | If the ADC cannot connect to an existing AP it opens its own AP so other stations can connect to it |
 | Connection received on AP |  | If the ADC is in AP-Mode this indicates a station connecting to the adc |
 | Station connecting to AP |  | Indicates one try of connecting to an AP |
