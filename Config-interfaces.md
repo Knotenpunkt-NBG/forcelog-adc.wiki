@@ -42,16 +42,44 @@ All commands are to be sent in three to four character long ASCII strings with '
 ### Sockets
 | Command | Response | Description |
 | ------------- | ------------- | ------------- |
-| ipco | \|ipco\|%s\|IP of config server set to %s\4 |  |
-| ipme |  |  |
-| iptr |  |  |
-| poco |  |  |
-| pome |  |  |
-| potr |  |  |
+| ipco | \|ipco\|%s\|IP of config server set to %s.\n\4 |  |
+| ipme | \|ipme\|%s\|IP of measurement server set to %s.\n\4 |  |
+| iptr | \|iptr\|%s\|IP of trigger server set to %s.\n\4 |  |
+| poco | \|poco\|%d\|Port of config server set to %d.\n\4 |  |
+| pome | \|pome\|%d\|Port of measurement server set to %d.\n\4  |  |
+| potr | \|potr\|%d\|Port of trigger server set to %d.\n\4 |  |
 
 ### Blink
+| Command | Response | Description |
+| ------------- | ------------- | ------------- |
+| bper | \|bper\|%d\| Blink period set to %d.\n\4 |  |
+| bdur | \|bdur\|%d\| Blink duration set to %d.\n\4 |  |
+| bbrt | \|bbrt\|%d\| Blink brightness set to %d.\n\4 |  |
+| bfrq | \|bfrq\|%d\| Blink frequency set to %s.\n\4 |  |
+| bper | \|bper\|%d\| Blink period set to %s.\n\4 |  |
+| benb | \|benb\|%d\| Blink enabled.\n\4 |  |
+| bdis | \|bdis\|%d\| Blink disabled.\n\4 |  |
+| blnk | \|benb\|%d\| Blinking.\n\4 |  |
 
 ### Storage
+| Command | Response | Description |
+| ------------- | ------------- | ------------- |
+| mkfs | \|mkfs\|%d\| SD-Card format finished.\n\4 |  |
+| ldad | \|ldad\|%s\| ADC config %s loaded.\n\4 |  |
+| ldwi | \|ldwi\|%s\| Wifi config %s loaded.\n\4 |  |
+| ldtc | \|ldtc\|%s\| Configuration socket config %s loaded.\n\4 |  |
+| ldtm | \|ldtm\|%s\| Measurement socket config %s loaded.\n\4 |  |
+| ldbl | \|ldbl\|%s\| Blink config %s loaded.\n\4 |  |
+| ldlc | \|ldlc\|%s\| Loadcell config %s loaded.\n\4 |  |
+| | | |
+| svad | \|svad\|%s\| ADC config %s saved.\n\4 |  |
+| svwi | \|svwi\|%s\| Wifi config %s saved.\n\4 |  |
+| svtc | \|svtc\|%s\| Configuration socket config %s saved.\n\4 |  |
+| svtm | \|svtm\|%s\| Measurement socket config %s saved.\n\4 |  |
+| svbl | \|svbl\|%s\| Blink config %s saved.\n\4 |  |
+| svlc | \|svlc\|%s\| Wifi config %s saved.\n\4 |  |
+| | | |
+
 
 ### ADC
 
