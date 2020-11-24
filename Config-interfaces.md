@@ -42,7 +42,7 @@ All commands are to be sent in three to four character long ASCII strings with '
 ### Sockets
 | Command | Response | Description |
 | ------------- | ------------- | ------------- |
-| ipco | \| |  |
+| ipco | \|ipco\|%s\|IP of config server set to %s\4 |  |
 | ipme |  |  |
 | iptr |  |  |
 | poco |  |  |
