@@ -40,7 +40,7 @@ Broadcast Port (default: 4241)
 | strt | ack | Either starts or restarts WiFi with the config |
 
 ### Control
-| Command | Response | Description | | Errors
+| Command | Response | Description | | Errors |
 | ------------- | ------------- | ------------- | ------------- |
 | peek | &#124;peek&#1240;&#124;\t\tCOMMENT&#124;\n | starts the adc measurements as soon as socket mes is connected without waiting for an trigger | 10 |
 | strt | \1|\strt\3|\20\3\4|\t\t"COMMENT"|\n | starts without waiting for trigger and sends config data at the beginning (MES Port) | 10 |
