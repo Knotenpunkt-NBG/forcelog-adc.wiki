@@ -46,67 +46,84 @@ Example: From Controller "strt\0" Response from Cell "\1| \2strt\3 | \20\3 | \t\
 ### Control
 | Command | Response | Description | Codes |
 | ------------- | ------------- | ------------- | ------------- |
-| peek | "peek" + Statuscode(int32) + Comment | starts the adc measurements as soon as socket mes is connected without waiting for an trigger | CODE_OK, 10 |
-| strt | "strt" + Statuscode(int32) + Comment | starts without waiting for trigger and sends config data at the beginning (MES Port) | CODE_OK, 10 |
-| stop | "stop" + Statuscode(int32) + Comment | stops the sampling | CODE_OK, 10 |
-| wait | "wait" + Statuscode(int32) + Comment | starts the adc in an fast to trigger status until trigger (udp or pin) is received | CODE_OK, 10 |
+| peek | "peek" + Statuscode(int32) + Comment | starts the adc measurements as soon as socket mes is connected without waiting for an trigger | OK, WRONGMODE |
+| strt | "strt" + Statuscode(int32) + Comment | starts without waiting for trigger and sends config data at the beginning (MES Port) | OK, WRONGMODE |
+| stop | "stop" + Statuscode(int32) + Comment | stops the sampling or waiting for trigger | OK, WRONGMODE |
+| wait | "wait" + Statuscode(int32) + Comment | starts the adc in an fast to trigger status until trigger (udp or pin) is received | OK, WRONGMODE |
 
 ### Sockets
 | Command | Response | Description | Codes |
 | ------------- | ------------- | ------------- | ------------- |
-| hspc | "hspc" + Statuscode(int32) + Port(uint32_t) + Comment | Sets IP for config in hotspot mode. | CODE_OK, 10 |
-| hspm | "hspm" + Statuscode(int32) + Port(uint32_t) + Comment | Sets IP for measurement in hotspot mode. | CODE_OK, 10 |
-| hspt | "hspt" + Statuscode(int32) + Port(uint32_t) + Comment | Sets IP for trigger in hotspot. | CODE_OK, 10 |
-| hspc | "stpc" + Statuscode(int32) + Port(uint32_t) + Comment | Sets IP for config in station mode. | CODE_OK, 10 |
-| hspm | "stpm" + Statuscode(int32) + Port(uint32_t) + Comment | Sets IP for measurement in station mode. | CODE_OK, 10 |
-| hspt | "stpt" + Statuscode(int32) + Port(uint32_t) + Comment | Sets IP for trigger in station mode. | CODE_OK, 10 |
+| hspc | "hspc" + Statuscode(int32) + Port(uint32_t) + Comment | Sets IP for config in hotspot mode. | OK, WRONGMODE, MOREINFO |
+| hspm | "hspm" + Statuscode(int32) + Port(uint32_t) + Comment | Sets IP for measurement in hotspot mode. | OK, WRONGMODE, MOREINFO |
+| hspt | "hspt" + Statuscode(int32) + Port(uint32_t) + Comment | Sets IP for trigger in hotspot. | OK, WRONGMODE, MOREINFO |
+| hspc | "stpc" + Statuscode(int32) + Port(uint32_t) + Comment | Sets IP for config in station mode. | OK, WRONGMODE, MOREINFO |
+| hspm | "stpm" + Statuscode(int32) + Port(uint32_t) + Comment | Sets IP for measurement in station mode. | OK, WRONGMODE, MOREINFO |
+| hspt | "stpt" + Statuscode(int32) + Port(uint32_t) + Comment | Sets IP for trigger in station mode. | OK, WRONGMODE, MOREINFO |
 
 
 ### Blink
 | Command | Response | Description | Codes |
 | ------------- | ------------- | ------------- | ------------- |
-| bper | "bper" + Statuscode(int32) + Period(uint32_t) + Comment | Sets Blink Period. | CODE_OK, 10, 21 |
-| bdur | "bdur" + Statuscode(int32) + Duration(uint32_t) + Comment | Sets Blink duration. | CODE_OK, 10, 21 |
-| bbrt | "bbrt" + Statuscode(int32) + Brightness(uint32_t) + Comment | Sets Blink brightness (0-1023). | CODE_OK, 10, 21, 22 |
-| bfrq | "bfrq" + Statuscode(int32) + Frequency(uint32_t) + Comment | Sets Blink Frequency (1-78125Hz). | CODE_OK, 10, 21, 22 |
-| benb | "benb" + Statuscode(int32) + Comment | Enables blinking during recording. | CODE_OK, 10 |
-| bdis | "bdis" + Statuscode(int32) + Comment | Disables blinking during recording. | CODE_OK, 10 |
-| blnk | "blnk" + Statuscode(int32) + Comment | Blinks a single time. | CODE_OK, 10 |
+| bper | "bper" + Statuscode(int32) + Period(uint32_t) + Comment | Sets Blink Period. | OK, WRONGMODE, MOREINFO |
+| bdur | "bdur" + Statuscode(int32) + Duration(uint32_t) + Comment | Sets Blink duration. | OK, WRONGMODE, MOREINFO |
+| bbrt | "bbrt" + Statuscode(int32) + Brightness(uint32_t) + Comment | Sets Blink brightness (0-1023). | OK, WRONGMODE, MOREINFO, VALUEOUTOFRANGE |
+| bfrq | "bfrq" + Statuscode(int32) + Frequency(uint32_t) + Comment | Sets Blink Frequency (1-78125Hz). | OK, WRONGMODE, MOREINFO, VALUEOUTOFRANGE |
+| benb | "benb" + Statuscode(int32) + Comment | Enables blinking during recording. | OK, WRONGMODE |
+| bdis | "bdis" + Statuscode(int32) + Comment | Disables blinking during recording. | OK, WRONGMODE |
+| blnk | "blnk" + Statuscode(int32) + Comment | Blinks a single time. | OK, WRONGMODE |
 
 ### Storage
 | Command | Response | Description | Codes |
 | ------------- | ------------- | ------------- | ------------- |
-| mkfs | "mkfs" + Statuscode(int32) + Comment | Formats the SD card and writes a initial config. | CODE_OK, 10 |
-| ldad | "ldad" + Statuscode(int32) + Configname + Comment | Loads ADC config from SD card. | CODE_OK, 10, 21 |
-| ldad | "ldad" + Statuscode(int32) + Configname + Comment | Loads ADC config from SD card. | CODE_OK, 10, 21, ERR_FILENOTFOUND |
-
-
-| ldad | \|ldad\|%s\| ADC config %s loaded.\n\4 |  |
-| ldwi | \|ldwi\|%s\| Wifi config %s loaded.\n\4 |  |
-| ldtc | \|ldtc\|%s\| Configuration socket config %s loaded.\n\4 |  |
-| ldtm | \|ldtm\|%s\| Measurement socket config %s loaded.\n\4 |  |
-| ldbl | \|ldbl\|%s\| Blink config %s loaded.\n\4 |  |
-| ldlc | \|ldlc\|%s\| Loadcell config %s loaded.\n\4 |  |
+| mkfs | "mkfs" + Statuscode(int32) + Comment | Formats the SD card and writes a initial config. | OK, WRONGMODE |
+| ldad | "ldad" + Statuscode(int32) + Configname + Comment | Loads ADC config from SD card. | OK, WRONGMODE, MOREINFO, FILENOTFOUND |
+| ldst | "ldst" + Statuscode(int32) + Configname + Comment | Loads station config from SD card. | OK, WRONGMODE, MOREINFO, FILENOTFOUND |
+| ldtc | "ldtc" + Statuscode(int32) + Configname + Comment | Loads config socket config from SD card. | OK, WRONGMODE, MOREINFO, FILENOTFOUND |
+| ldtm | "ldtm" + Statuscode(int32) + Configname + Comment | Loads measurement socket from SD card. | OK, WRONGMODE, MOREINFO, FILENOTFOUND |
+| ldbl | "ldbl" + Statuscode(int32) + Configname + Comment | Loads blink config from SD card. | OK, WRONGMODE, MOREINFO, FILENOTFOUND |
+| ldlc | "ldlc" + Statuscode(int32) + Configname + Comment | Loads loadcell config from SD card. | OK, WRONGMODE, MOREINFO, FILENOTFOUND |
+| ldss | "ldss" + Statuscode(int32) + Configname + Comment | Searches for available access points and loads the one with the strongest signal an known SSID. | OK, WRONGMODE, MOREINFO, FILENOTFOUND |
 | | | |
-| svad | \|svad\|%s\| ADC config %s saved.\n\4 |  |
-| svwi | \|svwi\|%s\| Wifi config %s saved.\n\4 |  |
-| svtc | \|svtc\|%s\| Configuration socket config %s saved.\n\4 |  |
-| svtm | \|svtm\|%s\| Measurement socket config %s saved.\n\4 |  |
-| svbl | \|svbl\|%s\| Blink config %s saved.\n\4 |  |
-| svlc | \|svlc\|%s\| Wifi config %s saved.\n\4 |  |
+| svad | "svad" + Statuscode(int32) + Configname + Comment | Saves ADC config to SD card. | OK, WRONGMODE, MOREINFO |
+| svst | "svst" + Statuscode(int32) + Configname + Comment | Saves station config to SD card. | OK, WRONGMODE, MOREINFO |
+| svtc | "svtc" + Statuscode(int32) + Configname + Comment | Saves config socket config to SD card. | OK, WRONGMODE, MOREINFO |
+| svtm | "svtm" + Statuscode(int32) + Configname + Comment | Saves measurement socket config to SD card. | OK, WRONGMODE, MOREINFO |
+| svbl | "svbl" + Statuscode(int32) + Configname + Comment | Saves blink config to SD card. | OK, WRONGMODE, MOREINFO |
+| svlc | "svlc" + Statuscode(int32) + Configname + Comment | Saves loadcell config to SD card. | OK, WRONGMODE, MOREINFO |
 | | | |
-
+| list | "list" + Statuscode(int32) + ListOfFiles | Lists all filenames | OK, WRONGMODE |
+| lsad | "lsad" + Statuscode(int32) + ListOfFiles | Lists all ADC filenames | OK, WRONGMODE |
+| lsst | "lsst" + Statuscode(int32) + ListOfFiles | Lists all accesspoint filenames | OK, WRONGMODE |
+| lsbl | "lsbl" + Statuscode(int32) + ListOfFiles | Lists all blink filenames | OK, WRONGMODE |
+| lslc | "lslc" + Statuscode(int32) + ListOfFiles | Lists all loadcell filenames | OK, WRONGMODE |
+| | | |
+| rmst | "rmst" + Statuscode(int32) + Configname + Comment | Deletes station config from SD card. | OK, WRONGMODE, MOREINFO, FILENOTFOUND |
+| rmlc | "rmlc" + Statuscode(int32) + Configname + Comment | Deletes loadcell config from SD card. | OK, WRONGMODE, MOREINFO, FILENOTFOUND |
+| rmbl | "rmbl" + Statuscode(int32) + Configname + Comment | Deletes blink config from SD card. | OK, WRONGMODE, MOREINFO, FILENOTFOUND |
+| rmad | "rmad" + Statuscode(int32) + Configname + Comment | Deletes ADC config from SD card. | OK, WRONGMODE, MOREINFO, FILENOTFOUND |
+| cllc | "cllc" + Statuscode(int32) + Configname + Comment | Deletes loadcell config of the one present from SD card and clears its EEPROM. | OK, WRONGMODE, FILENOTFOUND |
 
 ### ADC
+| cali | "cali" + Statuscode(int32) + CalibrationValue(double) + Comment | Calibrates the loadcell with the entered weight. | OK, WRONGMODE, MOREINFO |
+| vcal | "vcal" + Statuscode(int32) + CalibrationValue(double) + Comment | Sets a calibration value. | OK, WRONGMODE, MOREINFO |
+| tare | "tare" + Statuscode(int32) + TareValue(uint32) + Comment | Tares the loadcell. | OK, WRONGMODE |
+| trzr | "trzr" + Statuscode(int32) + TareZeroValue(uint32) + Comment | Tares the loadcell in its non loaded state. | OK, WRONGMODE |
+| mper | "mper" + Statuscode(int32) + TareZeroValue(uint32) + Comment | Sets the measurement perios (range depends on module). | OK, WRONGMODE, MOREINFO |
+| nmdc | "nmdc" + Statuscode(int32) + Comment | Sets the number of decimals. | OK, WRONGMODE, MOREINFO |
+
+### Battery Monitor
+| bath | "bath" + Statuscode(int32) + Comment | Calibrates the battery monitor with the entered high voltage. | OK, WRONGMODE, MOREINFO |
+| batl | "batl" + Statuscode(int32) + Comment | Calibrates the battery monitor with the entered low voltage. | OK, WRONGMODE, MOREINFO |
 
 ## Status Codes
 
-0 CODE_OK Everything is fine
+0 OK Everything is fine
 
-10 CODE_WRONGMODE Wrong Mode (sending Stop on a Cell in idle)
+10 WRONGMODE Wrong Mode (sending Stop on a Cell in idle)
 
-21 ERR_MOREINFO Cell requests additional input to complete the command (cancel with \n)
+21 MOREINFO Cell requests additional input to complete the command (cancel with \n)
 
-22 ERR_VALUEOUTOFRANGE Transmittet value is out of expected range.
+22 VALUEOUTOFRANGE Sent value is out of expected range.
 
-23 ERR_FILENOTFOUND The requested file was not found on the SD card.
+23 FILENOTFOUND The requested file was not found on the SD card.
