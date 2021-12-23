@@ -23,6 +23,7 @@ The measurement tcp port (default:4242) is unidirectional from the adc to the se
 The trigger udp port (default:4244) is unidirectional from the server to the adc and only accessable through broadcast.
 
 All commands are to be sent in three to four character long ASCII strings with '\n', '\r' or '\0' as an delimiter.
+Broadcast Port (default: 4241)
 
 ***
 
@@ -32,18 +33,13 @@ All commands are to be sent in three to four character long ASCII strings with '
 | ------------- | ------------- | ------------- |
 | ssid | ack + "Enter SSID" | Asks for the SSID (WPA2) and once entered acknowledges |
 | pass | ack + "Enter Passphrase" | Asks for the passphrase and once entered acknowledges |
-| svip | ack + "Enter Server IP" | Asks for the Servers IP and once entered acknowledges |
-| pmes | ack + "Enter Server Port | Asks for the measurement server port and once entered acknowledges |
-| pcon | ack + "Enter Server Port | Asks for the config server port and once entered acknowledges |
-| save | ack | Saves all the made config to non volatile memory |
-| load | ack | Loads all config from non volatile memory |
-| strt | ack | Either starts or restarts with the config |
+| save | ack | Saves all the made WiFi config to non volatile memory |
+| load | ack | Loads all WiFi config from non volatile memory |
+| strt | ack | Either starts or restarts WiFi with the config |
 
 ### Sockets
 | Command | Response | Description |
 | ------------- | ------------- | ------------- |
-| ipco | \|ipco\|%s\|IP of config server set to %s.\n\4 |  |
-| ipme | \|ipme\|%s\|IP of measurement server set to %s.\n\4 |  |
 | iptr | \|iptr\|%s\|IP of trigger server set to %s.\n\4 |  |
 | poco | \|poco\|%d\|Port of config server set to %d.\n\4 |  |
 | pome | \|pome\|%d\|Port of measurement server set to %d.\n\4  |  |
@@ -56,7 +52,6 @@ All commands are to be sent in three to four character long ASCII strings with '
 | bdur | \|bdur\|%d\| Blink duration set to %d.\n\4 |  |
 | bbrt | \|bbrt\|%d\| Blink brightness set to %d.\n\4 |  |
 | bfrq | \|bfrq\|%d\| Blink frequency set to %s.\n\4 |  |
-| bper | \|bper\|%d\| Blink period set to %s.\n\4 |  |
 | benb | \|benb\|%d\| Blink enabled.\n\4 |  |
 | bdis | \|bdis\|%d\| Blink disabled.\n\4 |  |
 | blnk | \|benb\|%d\| Blinking.\n\4 |  |
