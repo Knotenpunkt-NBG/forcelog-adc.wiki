@@ -12,6 +12,8 @@ Parity: None
 
 Delimiter:\n, \r or \0
 
+Response Format: Every response is encased between \1 and \4, every field inside the response is encased between \2 and \3
+
 ## Wifi Interface
 
 The main communication is realised through TCP/IP.
@@ -36,6 +38,14 @@ Broadcast Port (default: 4241)
 | save | ack | Saves all the made WiFi config to non volatile memory |
 | load | ack | Loads all WiFi config from non volatile memory |
 | strt | ack | Either starts or restarts WiFi with the config |
+
+### Control
+| Command | Response | Description | | Errors
+| ------------- | ------------- | ------------- | ------------- |
+| peek | &#124peek&#1240&#124\t\tCOMMENT&#124\n | starts the adc measurements as soon as socket mes is connected without waiting for an trigger | 10 |
+| strt | \1|\strt\3|\20\3\4|\t\t"COMMENT"|\n | starts without waiting for trigger and sends config data at the beginning (MES Port) | 10 |
+| stop | \1|\stop\3|\20\3\4|\t\t"COMMENT"|\n | stops the sampling | 10 |
+
 
 ### Sockets
 | Command | Response | Description |
