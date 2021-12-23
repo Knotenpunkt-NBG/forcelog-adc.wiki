@@ -10,10 +10,6 @@ Stopbits: 1
 
 Parity: None
 
-Delimiter:\n, \r or \0
-
-Response Format: Every response is encased between \1 and \4, every field inside the response is encased between \2 and \3
-
 ## Wifi Interface
 
 The main communication is realised through TCP/IP.
@@ -29,6 +25,14 @@ Broadcast Port (default: 4241)
 
 ***
 
+## Message Format
+
+Delimiter:\n, \r or \0
+
+Response Format: Every response is encased between \1 and \4, every field inside the response is encased between \2 and \3
+
+Example: From Controller "strt\0" Response from Cell "\1| \2strt\3 | \20\3 | \t\t\2Started recording.\3\n\4"
+
 ## Commands
 ### Wifi
 | Command | Response | Description |
@@ -42,9 +46,9 @@ Broadcast Port (default: 4241)
 ### Control
 | Command | Response | Description | Errors |
 | ------------- | ------------- | ------------- | ------------- |
-| peek | &#124;peek&#124;0&#124;\t\tCOMMENT&#124;\n | starts the adc measurements as soon as socket mes is connected without waiting for an trigger | 10 |
-| strt | &#124;strt&#124;0&#124;\t\tCOMMENT&#124;\n | starts without waiting for trigger and sends config data at the beginning (MES Port) | 10 |
-| stop | &#124;stop&#124;0&#124;\t\tCOMMENT&#124;\n | stops the sampling | 10 |
+| peek | "peek" + Statuscode + Comment | starts the adc measurements as soon as socket mes is connected without waiting for an trigger | 10 |
+| strt | "strt" + Statuscode + Comment | starts without waiting for trigger and sends config data at the beginning (MES Port) | 10 |
+| stop | "stop" + Statuscode + Comment | stops the sampling | 10 |
 
 
 
@@ -91,3 +95,7 @@ Broadcast Port (default: 4241)
 
 ### ADC
 
+## Status Codes
+
+0 Everything is fine
+10 Wrong Mode (sending Stop on a Cell in idle)
