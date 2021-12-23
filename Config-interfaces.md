@@ -42,6 +42,7 @@ Broadcast Port (default: 4241)
 ### Control
 | Command | Response | Description | | Errors |
 | ------------- | ------------- | ------------- | ------------- |
+|  |  |  |  |
 
 
 
