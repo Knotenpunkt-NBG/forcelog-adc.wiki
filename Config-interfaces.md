@@ -105,6 +105,8 @@ Example: From Controller "strt\0" Response from Cell "\1| \2strt\3 | \20\3 | \t\
 | cllc | "cllc" + Statuscode(int32) + Configname + Comment | Deletes loadcell config of the one present from SD card and clears its EEPROM. | OK, WRONGMODE, FILENOTFOUND |
 
 ### ADC
+| Command | Response | Description | Codes |
+| ------------- | ------------- | ------------- | ------------- |
 | cali | "cali" + Statuscode(int32) + CalibrationValue(double) + Comment | Calibrates the loadcell with the entered weight. | OK, WRONGMODE, MOREINFO |
 | vcal | "vcal" + Statuscode(int32) + CalibrationValue(double) + Comment | Sets a calibration value. | OK, WRONGMODE, MOREINFO |
 | tare | "tare" + Statuscode(int32) + TareValue(uint32) + Comment | Tares the loadcell. | OK, WRONGMODE |
@@ -113,6 +115,8 @@ Example: From Controller "strt\0" Response from Cell "\1| \2strt\3 | \20\3 | \t\
 | nmdc | "nmdc" + Statuscode(int32) + Comment | Sets the number of decimals. | OK, WRONGMODE, MOREINFO |
 
 ### Battery Monitor
+| Command | Response | Description | Codes |
+| ------------- | ------------- | ------------- | ------------- |
 | bath | "bath" + Statuscode(int32) + Comment | Calibrates the battery monitor with the entered high voltage. | OK, WRONGMODE, MOREINFO |
 | batl | "batl" + Statuscode(int32) + Comment | Calibrates the battery monitor with the entered low voltage. | OK, WRONGMODE, MOREINFO |
 
