@@ -54,12 +54,14 @@ Example: From Controller "strt\0" Response from Cell "\1| \2strt\3 | \20\3 | \t\
 ### Sockets
 | Command | Response | Description | Codes |
 | ------------- | ------------- | ------------- | ------------- |
-| hspc | "hspc" + Statuscode(int32) + Port(uint32_t) + Comment | Sets IP for config in hotspot mode. | OK, WRONGMODE, MOREINFO |
-| hspm | "hspm" + Statuscode(int32) + Port(uint32_t) + Comment | Sets IP for measurement in hotspot mode. | OK, WRONGMODE, MOREINFO |
-| hspt | "hspt" + Statuscode(int32) + Port(uint32_t) + Comment | Sets IP for trigger in hotspot. | OK, WRONGMODE, MOREINFO |
-| hspc | "stpc" + Statuscode(int32) + Port(uint32_t) + Comment | Sets IP for config in station mode. | OK, WRONGMODE, MOREINFO |
-| hspm | "stpm" + Statuscode(int32) + Port(uint32_t) + Comment | Sets IP for measurement in station mode. | OK, WRONGMODE, MOREINFO |
-| hspt | "stpt" + Statuscode(int32) + Port(uint32_t) + Comment | Sets IP for trigger in station mode. | OK, WRONGMODE, MOREINFO |
+| hspc | "hspc" + Statuscode(int32) + Port(uint32_t) + Comment | Sets port for config in hotspot mode. | OK, WRONGMODE, MOREINFO |
+| hspm | "hspm" + Statuscode(int32) + Port(uint32_t) + Comment | Sets port for measurement in hotspot mode. | OK, WRONGMODE, MOREINFO |
+| hspt | "hspt" + Statuscode(int32) + Port(uint32_t) + Comment | Sets port for trigger in hotspot. | OK, WRONGMODE, MOREINFO |
+| hsbr | "hsbr" + Statuscode(int32) + Port(uint32_t) + Comment | Sets port for broadcast in hotspot. | OK, WRONGMODE, MOREINFO |
+| stpc | "stpc" + Statuscode(int32) + Port(uint32_t) + Comment | Sets port for config in station mode. | OK, WRONGMODE, MOREINFO |
+| stpm | "stpm" + Statuscode(int32) + Port(uint32_t) + Comment | Sets port for measurement in station mode. | OK, WRONGMODE, MOREINFO |
+| stpt | "stpt" + Statuscode(int32) + Port(uint32_t) + Comment | Sets port for trigger in station mode. | OK, WRONGMODE, MOREINFO |
+| stbr | "stbr" + Statuscode(int32) + Port(uint32_t) + Comment | Sets port for broadcast in station mode. | OK, WRONGMODE, MOREINFO |
 
 
 ### Blink
@@ -113,6 +115,7 @@ Example: From Controller "strt\0" Response from Cell "\1| \2strt\3 | \20\3 | \t\
 | trzr | "trzr" + Statuscode(int32) + TareZeroValue(uint32) + Comment | Tares the loadcell in its non loaded state. | OK, WRONGMODE |
 | mper | "mper" + Statuscode(int32) + TareZeroValue(uint32) + Comment | Sets the measurement perios (range depends on module). | OK, WRONGMODE, MOREINFO |
 | nmdc | "nmdc" + Statuscode(int32) + Comment | Sets the number of decimals. | OK, WRONGMODE, MOREINFO |
+| unit | "unit" + Statuscode(int32) + Comment | Sets the unit of measurement. | OK, WRONGMODE, MOREINFO |
 
 ### Battery Monitor
 | Command | Response | Description | Codes |
