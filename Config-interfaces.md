@@ -40,7 +40,7 @@ Broadcast Port (default: 4241)
 | strt | ack | Either starts or restarts WiFi with the config |
 
 ### Control
-| Command | Response | Description | | Errors |
+| Command | Response | Description | Errors |
 | ------------- | ------------- | ------------- | ------------- |
 |  |  |  |  |
 
