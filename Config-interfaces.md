@@ -46,37 +46,41 @@ Example: From Controller "strt\0" Response from Cell "\1| \2strt\3 | \20\3 | \t\
 ### Control
 | Command | Response | Description | Codes |
 | ------------- | ------------- | ------------- | ------------- |
-| peek | "peek" + Statuscode(int32) + Comment | starts the adc measurements as soon as socket mes is connected without waiting for an trigger | 0, 10 |
-| strt | "strt" + Statuscode(int32) + Comment | starts without waiting for trigger and sends config data at the beginning (MES Port) | 0, 10 |
-| stop | "stop" + Statuscode(int32) + Comment | stops the sampling | 0, 10 |
-| wait | "wait" + Statuscode(int32) + Comment | starts the adc in an fast to trigger status until trigger (udp or pin) is received | 0, 10 |
+| peek | "peek" + Statuscode(int32) + Comment | starts the adc measurements as soon as socket mes is connected without waiting for an trigger | CODE_OK, 10 |
+| strt | "strt" + Statuscode(int32) + Comment | starts without waiting for trigger and sends config data at the beginning (MES Port) | CODE_OK, 10 |
+| stop | "stop" + Statuscode(int32) + Comment | stops the sampling | CODE_OK, 10 |
+| wait | "wait" + Statuscode(int32) + Comment | starts the adc in an fast to trigger status until trigger (udp or pin) is received | CODE_OK, 10 |
 
 ### Sockets
 | Command | Response | Description | Codes |
 | ------------- | ------------- | ------------- | ------------- |
-| hspc | "hspc" + Statuscode(int32) + Port(uint32_t) + Comment | Sets IP for config in hotspot mode. | 0, 10 |
-| hspm | "hspm" + Statuscode(int32) + Port(uint32_t) + Comment | Sets IP for measurement in hotspot mode. | 0, 10 |
-| hspt | "hspt" + Statuscode(int32) + Port(uint32_t) + Comment | Sets IP for trigger in hotspot. | 0, 10 |
-| hspc | "stpc" + Statuscode(int32) + Port(uint32_t) + Comment | Sets IP for config in station mode. | 0, 10 |
-| hspm | "stpm" + Statuscode(int32) + Port(uint32_t) + Comment | Sets IP for measurement in station mode. | 0, 10 |
-| hspt | "stpt" + Statuscode(int32) + Port(uint32_t) + Comment | Sets IP for trigger in station mode. | 0, 10 |
+| hspc | "hspc" + Statuscode(int32) + Port(uint32_t) + Comment | Sets IP for config in hotspot mode. | CODE_OK, 10 |
+| hspm | "hspm" + Statuscode(int32) + Port(uint32_t) + Comment | Sets IP for measurement in hotspot mode. | CODE_OK, 10 |
+| hspt | "hspt" + Statuscode(int32) + Port(uint32_t) + Comment | Sets IP for trigger in hotspot. | CODE_OK, 10 |
+| hspc | "stpc" + Statuscode(int32) + Port(uint32_t) + Comment | Sets IP for config in station mode. | CODE_OK, 10 |
+| hspm | "stpm" + Statuscode(int32) + Port(uint32_t) + Comment | Sets IP for measurement in station mode. | CODE_OK, 10 |
+| hspt | "stpt" + Statuscode(int32) + Port(uint32_t) + Comment | Sets IP for trigger in station mode. | CODE_OK, 10 |
 
 
 ### Blink
 | Command | Response | Description | Codes |
 | ------------- | ------------- | ------------- | ------------- |
-| bper | "bper" + Statuscode(int32) + Period(uint32_t) + Comment | Sets Blink Period. | 0, 10, 21 |
-| bdur | "bdur" + Statuscode(int32) + Duration(uint32_t) + Comment | Sets Blink Period. | 0, 10, 21 |
-| bbrt | "bbrt" + Statuscode(int32) + Brightness(uint32_t) + Comment | Sets Blink Period. | 0, 10, 21, 22 |
-| bfrq | "bfrq" + Statuscode(int32) + Frequency(uint32_t) + Comment | Sets Blink Period. | 0, 10, 21, 22 |
-| benb | "benb" + Statuscode(int32) + Comment | Sets Blink Period. | 0, 10 |
-| bdis | "bdis" + Statuscode(int32) + Comment | Sets Blink Period. | 0, 10 |
-| blnk | "blnk" + Statuscode(int32) + Comment | Sets Blink Period. | 0, 10 |
+| bper | "bper" + Statuscode(int32) + Period(uint32_t) + Comment | Sets Blink Period. | CODE_OK, 10, 21 |
+| bdur | "bdur" + Statuscode(int32) + Duration(uint32_t) + Comment | Sets Blink duration. | CODE_OK, 10, 21 |
+| bbrt | "bbrt" + Statuscode(int32) + Brightness(uint32_t) + Comment | Sets Blink brightness (0-1023). | CODE_OK, 10, 21, 22 |
+| bfrq | "bfrq" + Statuscode(int32) + Frequency(uint32_t) + Comment | Sets Blink Frequency (1-78125Hz). | CODE_OK, 10, 21, 22 |
+| benb | "benb" + Statuscode(int32) + Comment | Enables blinking during recording. | CODE_OK, 10 |
+| bdis | "bdis" + Statuscode(int32) + Comment | Disables blinking during recording. | CODE_OK, 10 |
+| blnk | "blnk" + Statuscode(int32) + Comment | Blinks a single time. | CODE_OK, 10 |
 
 ### Storage
-| Command | Response | Description |
-| ------------- | ------------- | ------------- |
-| mkfs | \|mkfs\|%d\| SD-Card format finished.\n\4 |  |
+| Command | Response | Description | Codes |
+| ------------- | ------------- | ------------- | ------------- |
+| mkfs | "mkfs" + Statuscode(int32) + Comment | Formats the SD card and writes a initial config. | CODE_OK, 10 |
+| ldad | "ldad" + Statuscode(int32) + Configname + Comment | Loads ADC config from SD card. | CODE_OK, 10, 21 |
+| ldad | "ldad" + Statuscode(int32) + Configname + Comment | Loads ADC config from SD card. | CODE_OK, 10, 21, ERR_FILENOTFOUND |
+
+
 | ldad | \|ldad\|%s\| ADC config %s loaded.\n\4 |  |
 | ldwi | \|ldwi\|%s\| Wifi config %s loaded.\n\4 |  |
 | ldtc | \|ldtc\|%s\| Configuration socket config %s loaded.\n\4 |  |
@@ -97,6 +101,12 @@ Example: From Controller "strt\0" Response from Cell "\1| \2strt\3 | \20\3 | \t\
 
 ## Status Codes
 
-0 Everything is fine
-10 Wrong Mode (sending Stop on a Cell in idle)
-21 More Info
+0 CODE_OK Everything is fine
+
+10 CODE_WRONGMODE Wrong Mode (sending Stop on a Cell in idle)
+
+21 ERR_MOREINFO Cell requests additional input to complete the command (cancel with \n)
+
+22 ERR_VALUEOUTOFRANGE Transmittet value is out of expected range.
+
+23 ERR_FILENOTFOUND The requested file was not found on the SD card.
