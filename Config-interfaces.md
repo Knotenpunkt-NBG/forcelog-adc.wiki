@@ -44,34 +44,34 @@ Example: From Controller "strt\0" Response from Cell "\1| \2strt\3 | \20\3 | \t\
 | strt | ack | Either starts or restarts WiFi with the config |
 
 ### Control
-| Command | Response | Description | Errors |
+| Command | Response | Description | Codes |
 | ------------- | ------------- | ------------- | ------------- |
-| peek | "peek" + Statuscode + Comment | starts the adc measurements as soon as socket mes is connected without waiting for an trigger | 10 |
-| strt | "strt" + Statuscode + Comment | starts without waiting for trigger and sends config data at the beginning (MES Port) | 10 |
-| stop | "stop" + Statuscode + Comment | stops the sampling | 10 |
-
-
-
-
+| peek | "peek" + Statuscode(int32) + Comment | starts the adc measurements as soon as socket mes is connected without waiting for an trigger | 0, 10 |
+| strt | "strt" + Statuscode(int32) + Comment | starts without waiting for trigger and sends config data at the beginning (MES Port) | 0, 10 |
+| stop | "stop" + Statuscode(int32) + Comment | stops the sampling | 0, 10 |
+| wait | "wait" + Statuscode(int32) + Comment | starts the adc in an fast to trigger status until trigger (udp or pin) is received | 0, 10 |
 
 ### Sockets
-| Command | Response | Description |
-| ------------- | ------------- | ------------- |
-| iptr | \|iptr\|%s\|IP of trigger server set to %s.\n\4 |  |
-| poco | \|poco\|%d\|Port of config server set to %d.\n\4 |  |
-| pome | \|pome\|%d\|Port of measurement server set to %d.\n\4  |  |
-| potr | \|potr\|%d\|Port of trigger server set to %d.\n\4 |  |
+| Command | Response | Description | Codes |
+| ------------- | ------------- | ------------- | ------------- |
+| hspc | "hspc" + Statuscode(int32) + Port(uint32_t) + Comment | Sets IP for config in hotspot mode. | 0, 10 |
+| hspm | "hspm" + Statuscode(int32) + Port(uint32_t) + Comment | Sets IP for measurement in hotspot mode. | 0, 10 |
+| hspt | "hspt" + Statuscode(int32) + Port(uint32_t) + Comment | Sets IP for trigger in hotspot. | 0, 10 |
+| hspc | "stpc" + Statuscode(int32) + Port(uint32_t) + Comment | Sets IP for config in station mode. | 0, 10 |
+| hspm | "stpm" + Statuscode(int32) + Port(uint32_t) + Comment | Sets IP for measurement in station mode. | 0, 10 |
+| hspt | "stpt" + Statuscode(int32) + Port(uint32_t) + Comment | Sets IP for trigger in station mode. | 0, 10 |
+
 
 ### Blink
-| Command | Response | Description |
-| ------------- | ------------- | ------------- |
-| bper | \|bper\|%d\| Blink period set to %d.\n\4 |  |
-| bdur | \|bdur\|%d\| Blink duration set to %d.\n\4 |  |
-| bbrt | \|bbrt\|%d\| Blink brightness set to %d.\n\4 |  |
-| bfrq | \|bfrq\|%d\| Blink frequency set to %s.\n\4 |  |
-| benb | \|benb\|%d\| Blink enabled.\n\4 |  |
-| bdis | \|bdis\|%d\| Blink disabled.\n\4 |  |
-| blnk | \|benb\|%d\| Blinking.\n\4 |  |
+| Command | Response | Description | Codes |
+| ------------- | ------------- | ------------- | ------------- |
+| bper | "bper" + Statuscode(int32) + Period(uint32_t) + Comment | Sets Blink Period. | 0, 10, 21 |
+| bdur | "bdur" + Statuscode(int32) + Duration(uint32_t) + Comment | Sets Blink Period. | 0, 10, 21 |
+| bbrt | "bbrt" + Statuscode(int32) + Brightness(uint32_t) + Comment | Sets Blink Period. | 0, 10, 21, 22 |
+| bfrq | "bfrq" + Statuscode(int32) + Frequency(uint32_t) + Comment | Sets Blink Period. | 0, 10, 21, 22 |
+| benb | "benb" + Statuscode(int32) + Comment | Sets Blink Period. | 0, 10 |
+| bdis | "bdis" + Statuscode(int32) + Comment | Sets Blink Period. | 0, 10 |
+| blnk | "blnk" + Statuscode(int32) + Comment | Sets Blink Period. | 0, 10 |
 
 ### Storage
 | Command | Response | Description |
@@ -99,3 +99,4 @@ Example: From Controller "strt\0" Response from Cell "\1| \2strt\3 | \20\3 | \t\
 
 0 Everything is fine
 10 Wrong Mode (sending Stop on a Cell in idle)
+21 More Info
