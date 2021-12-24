@@ -31,7 +31,7 @@ Delimiter:\n, \r or \0
 
 Response Format: Every response is encased between \1 and \4, every field inside the response is encased between \2 and \3
 
-Example: From Controller "strt\0" Response from Cell "\1| \2strt\3 | \20\3 | \t\t\2Started recording.\3\n\4"
+Example: From Controller "strt\0" Response from Cell "_\1_| _\2_strt_\3_ | _\2_0_\3_ | \t\t_\2_Started recording._\3_\n_\4_"
 
 ## Commands
 ### Wifi
