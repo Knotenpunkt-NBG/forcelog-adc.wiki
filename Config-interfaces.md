@@ -35,13 +35,13 @@ Example: From Controller "strt\0" Response from Cell "_\1_| _\2_strt_\3_ | _\2_0
 
 ## Commands
 ### Wifi
-| Command | Response | Description |
-| ------------- | ------------- | ------------- |
-| ssid | ack + "Enter SSID" | Asks for the SSID (WPA2) and once entered acknowledges |
-| pass | ack + "Enter Passphrase" | Asks for the passphrase and once entered acknowledges |
-| save | ack | Saves all the made WiFi config to non volatile memory |
-| load | ack | Loads all WiFi config from non volatile memory |
-| strt | ack | Either starts or restarts WiFi with the config |
+| Command | Response | Description | Codes |
+| ------------- | ------------- | ------------- | ------------- |
+| ssid | "ssid" + Statuscode(int32) + Comment | Enters the SSID for the accesspoint to connect to in station mode. | OK, WRONGMODE, MOREINFO |
+| pass | "pass" + Statuscode(int32) + Comment | Enters the password for the accesspoint to connect to in station mode. | OK, WRONGMODE, MOREINFO |
+| apss | "apss" + Statuscode(int32) + Comment | Enters the SSID for the hotspot in hotspot mode. | OK, WRONGMODE, MOREINFO |
+| appa | "appa" + Statuscode(int32) + Comment | Enters the password for the hotspot in hotspot mode. | OK, WRONGMODE, MOREINFO |
+| cowi | "cowi" + Statuscode(int32) + Comment | Connects to the accesspoint last entered without scanning for signal strength | OK, WRONGMODE, MOREINFO |
 
 ### Control
 | Command | Response | Description | Codes |
