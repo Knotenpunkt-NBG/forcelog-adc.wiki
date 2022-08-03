@@ -1,6 +1,6 @@
 Welcome to the forcelog-adc wiki!
 
-These devices are designed to interface whatstone bridge sensors (mainly loadcells to measure forces) with a pc via wifi.
+These devices are designed to interface wheatstone bridge sensors (mainly loadcells to measure forces) with a pc via wifi.
 
 ### Specs
 
