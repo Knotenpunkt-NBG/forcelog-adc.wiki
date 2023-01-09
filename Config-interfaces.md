@@ -42,7 +42,7 @@ Sets the SSID to connect to in station mode.
 | ------------- | ------------- | ------------- | ------------- |
 | Host -> ADC | ssid | Config | OK, WRONGMODe|
 
-**ShortForm:**
+**ShortForm:**`ssid:testnetz`
 | Command | Response | Description | Codes |
 | ------------- | ------------- | ------------- | ------------- |
 | ssid | "ssid" + Statuscode(int32) + Comment | Enters the SSID for the accesspoint to connect to in station mode. | OK, WRONGMODE, MOREINFO |
