@@ -1,6 +1,6 @@
 The ADC has two interfaces for configuration.
 
-## Serial Interface
+# Serial Interface
 
 Baudrate: 115200
 
@@ -10,7 +10,7 @@ Stopbits: 1
 
 Parity: None
 
-## Wifi Interface
+# Wifi Interface
 
 The main communication is realised through TCP/IP.
 
@@ -25,7 +25,7 @@ Broadcast Port (default: 4241)
 
 ***
 
-## Message Format
+# Message Format
 
 Delimiter:\n, \r or \0
 
@@ -33,10 +33,10 @@ Response Format: Every response is encased between \1 and \4, every field inside
 
 Example: From Controller "strt\0" Response from Cell "_\1_| _\2_strt_\3_ | _\2_0_\3_ | \t\t_\2_Started recording._\3_\n_\4_"
 
-## Commands
-### Wifi
+# Commands
+## Wifi
 
-####SSID
+### SSID
 | Command | Response | Description | Codes |
 | ------------- | ------------- | ------------- | ------------- |
 | ssid | "ssid" + Statuscode(int32) + Comment | Enters the SSID for the accesspoint to connect to in station mode. | OK, WRONGMODE, MOREINFO |
