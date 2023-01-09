@@ -37,6 +37,12 @@ Example: From Controller "strt\0" Response from Cell "_\1_| _\2_strt_\3_ | _\2_0
 ## Wifi
 
 ### SSID
+Sets the SSID to connect to in station mode.
+| Sender | Message | Socket | Codes |
+| ------------- | ------------- | ------------- | ------------- |
+| Host -> ADC | ssid | Config | OK, WRONGMODe|
+
+**ShortForm:**
 | Command | Response | Description | Codes |
 | ------------- | ------------- | ------------- | ------------- |
 | ssid | "ssid" + Statuscode(int32) + Comment | Enters the SSID for the accesspoint to connect to in station mode. | OK, WRONGMODE, MOREINFO |
