@@ -31,18 +31,11 @@ Delimiter:\n, \r or \0
 
 Response Format: Every response is encased between \1 and \4, every field inside the response is encased between \2 and \3
 
-Example: From Controller "strt\0" Response from Cell "_\1_| _\2_strt_\3_ | _\2_0_\3_ | \t\t_\2_Started recording._\3_\n_\4_"
+Example: From Host "strt\0" Response from ADC "_\1_| _\2_strt_\3_ | _\2_0_\3_ | \t\t_\2_Started recording._\3_\n_\4_"
 
 # Commands
 ## Wifi
 
-### SSID
-Sets the SSID to connect to in station mode.
-| Sender | Message | Socket | Codes |
-| ------------- | ------------- | ------------- | ------------- |
-| Host -> ADC | ssid | Config | OK, WRONGMODe|
-
-**ShortForm:**`ssid:testnetz`
 | Command | Response | Description | Codes |
 | ------------- | ------------- | ------------- | ------------- |
 | ssid | "ssid" + Statuscode(int32) + Comment | Enters the SSID for the accesspoint to connect to in station mode. | OK, WRONGMODE, MOREINFO |
@@ -51,6 +44,7 @@ Sets the SSID to connect to in station mode.
 | appa | "appa" + Statuscode(int32) + Comment | Enters the password for the hotspot in hotspot mode. | OK, WRONGMODE, MOREINFO |
 | cowi | "cowi" + Statuscode(int32) + Comment | Connects to the accesspoint last entered without scanning for signal strength | OK, WRONGMODE, MOREINFO |
 
+**ShortForm:**`ssid:testnetz`
 ### Control
 | Command | Response | Description | Codes |
 | ------------- | ------------- | ------------- | ------------- |
@@ -77,8 +71,6 @@ Sets the SSID to connect to in station mode.
 | ------------- | ------------- | ------------- | ------------- |
 | bper | "bper" + Statuscode(int32) + Period(uint32_t) + Comment | Sets Blink Period. | OK, WRONGMODE, MOREINFO |
 | bdur | "bdur" + Statuscode(int32) + Duration(uint32_t) + Comment | Sets Blink duration. | OK, WRONGMODE, MOREINFO |
-| bbrt | "bbrt" + Statuscode(int32) + Brightness(uint32_t) + Comment | Sets Blink brightness (0-1023). | OK, WRONGMODE, MOREINFO, VALUEOUTOFRANGE |
-| bfrq | "bfrq" + Statuscode(int32) + Frequency(uint32_t) + Comment | Sets Blink Frequency (1-78125Hz). | OK, WRONGMODE, MOREINFO, VALUEOUTOFRANGE |
 | benb | "benb" + Statuscode(int32) + Comment | Enables blinking during recording. | OK, WRONGMODE |
 | bdis | "bdis" + Statuscode(int32) + Comment | Disables blinking during recording. | OK, WRONGMODE |
 | blnk | "blnk" + Statuscode(int32) + Comment | Blinks a single time. | OK, WRONGMODE |
